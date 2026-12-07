@@ -1,0 +1,202 @@
+
+//------------------------------------------------//
+// Generic Materials -> scintillators have own .ratdbs
+//------------------------------------------------//
+
+{
+name: "MATERIAL",
+index: "boronated_water",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 1.0,            // g/cm^3, approx. pure water
+nelements: 3,
+nmaterials: 0,
+elements: ["Hydrogen", "Oxygen", "Boron",],
+elemprop: [0.1113405, 0.8836595, 0.0050000,],
+}
+
+/// ----- different boron mass fraction ----- //
+/// H = 0.1119*(1-F_B); O = 0.8881*(1-F_B); B = F_B
+/// ------------------------------------------//
+
+
+//------------------------------------------------//
+// LAB
+//------------------------------------------------//
+// From https://github.com/rat-pac/ratpac-two/blob/main/ratdb/SuperK/MATERIALS_SuperK.ratdb 
+{
+name: "MATERIAL",
+index: "C15H24_lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.867d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.8815d, 0.1185d,],
+formula: "AROMATIC",
+}
+{
+name: "MATERIAL",
+index: "C16H26_lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.867d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.8799d, 0.1201d,],
+formula: "AROMATIC",
+}
+{
+name: "MATERIAL",
+index: "C17H28_lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.867d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.8785d, 0.1215d,],
+formula: "AROMATIC",
+}
+{
+name: "MATERIAL",
+index: "C18H30_lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.867d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.8772d, 0.1228d,],
+formula: "AROMATIC",
+}
+{
+name: "MATERIAL",
+index: "C19H32_lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.867d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.8761d, 0.1239d,],
+formula: "AROMATIC",
+}
+
+{
+name: "MATERIAL",
+index: "lab",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.85,
+nelements: 0,
+nmaterials: 5,
+materials: ["C15H24_lab","C16H26_lab","C17H28_lab","C18H30_lab","C19H32_lab"],
+matprop: [0.01d, 0.21d, 0.43d, 0.33d, 0.02d,],
+}
+
+//------------------------------------------------//
+// DIN
+//------------------------------------------------//
+// From https://pubchem.ncbi.nlm.nih.gov/compound/2_6-Diisopropylnaphthalene 
+{
+name: "MATERIAL",
+index: "C16H20_din",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.96d,
+nelements: 2,
+nmaterials: 0,
+elements: ["Carbon","Hydrogen"],
+elemprop: [0.905d,0.095d],
+formula: "AROMATIC",
+}
+
+{
+name: "MATERIAL",
+index: "din",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.96,
+nelements: 0,
+nmaterials: 1,
+materials: ["C16H20_din"],
+matprop: [1.0d],
+}
+
+
+//------------------------------------------------//
+// Waxes
+//------------------------------------------------//
+// From Stefan Schoppmann - This is the composition of paraffin wax.
+// Paraffin is used as a generic definition of wax
+{
+name: "MATERIAL",
+index: "paraffin_wax",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 0.85,
+nelements: 4,
+nmaterials: 0,
+elements: ["Carbon", "Oxygen" ,"Hydrogen", "Nitrogen"], // C 21 H 25 O 3 N 1
+elemprop: [0.74, 0.14, 0.08, 0.04],
+}
+
+// --------------------- Plastics ----------------------------
+
+{
+name: "MATERIAL",
+index: "workflow_acrylic",
+run_range: [0, 0],
+
+density: 1.19,
+nelements: 3,
+nmaterials: 0,
+
+elements: ["Hydrogen", "Carbon", "Oxygen"],
+elemprop: [0.080538, 0.599848, 0.319614],
+}
+
+{
+name: "OPTICS",
+index: "workflow_acrylic",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.49, 1.49],
+
+ABSLENGTH_option: "wavelength",
+ABSLENGTH_value1: [250.0, 900.0],
+ABSLENGTH_value2: [10000.0, 10000.0],
+
+PROPERTY_LIST: ["RINDEX", "ABSLENGTH"],
+}
+
+{
+name: "MATERIAL",
+index: "acrylic_black_2",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+density: 1.14,
+nelements: 3,
+nmaterials: 0,
+elements: ["Hydrogen", "Carbon", "Oxygen",],
+elemprop: [0.0703, 0.558, 0.3717],
+}
+
+{
+name: "OPTICS",
+index: "acrylic_black_2",
+valid_begin : [0, 0],
+valid_end : [0, 0],
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 260.0, 270.0, 280.0, 290.0, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 380.0, 390.0, 400.0, 410.0, 420.0, 430.0, 440.0, 450.0, 460.0, 470.0, 480.0, 490.0, 500.0, 510.0, 520.0, 530.0, 540.0, 550.0, 560.0, 570.0, 580.0, 590.0, 600.0, 610.0, 620.0, 630.0, 640.0, 650.0, 660.0, 670.0, 680.0, 690.0, 700.0, 710.0, 720.0, 730.0, 740.0, 750.0, 760.0, 770.0, 780.0, 790.0, 800.0, ],
+RINDEX_value2: [1.550, 1.544, 1.539, 1.534, 1.531, 1.527, 1.524, 1.521, 1.519, 1.516, 1.514, 1.512, 1.510, 1.509, 1.507, 1.506, 1.505, 1.503, 1.502, 1.501, 1.500, 1.499, 1.499, 1.498, 1.497, 1.496, 1.496, 1.495, 1.494, 1.494, 1.493, 1.493, 1.492, 1.492, 1.491, 1.491, 1.490, 1.490, 1.490, 1.489, 1.489, 1.488, 1.488, 1.488, 1.488, 1.487, 1.487, 1.487, 1.486, 1.486, 1.486, 1.486, 1.485, 1.485, 1.485, 1.485, ],
+ABSLENGTH_option: "wavelength",
+ABSLENGTH_value1: [250.0, 800.0, ],
+ABSLENGTH_value2: [1e-3, 1e-3, ],
+PROPERTY_LIST: ["RINDEX", "ABSLENGTH", ]
+}

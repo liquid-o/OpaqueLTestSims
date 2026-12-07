@@ -1,0 +1,83 @@
+{
+name: "MATERIAL",
+index: "workflow_fibre_core_wls",
+run_range: [0, 0],
+
+density: 1.05,
+nelements: 2,
+nmaterials: 0,
+
+elements: ["Carbon", "Hydrogen"],
+elemprop: [0.9226, 0.0774],
+}
+
+{
+name: "OPTICS",
+index: "workflow_fibre_core_wls",
+run_range: [0, 0],
+
+LIGHT_YIELD: 0.0,
+
+// Refractive index
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.59, 1.59],
+
+// Absorption length
+ABSLENGTH_option: "wavelength",
+ABSLENGTH_value1: [
+    250.0, 400.0, 430.0, 470.0, 900.0
+],
+ABSLENGTH_value2: [
+    0.08, 0.08, 0.08, 100000.0, 100000.0
+],
+
+// Re-emission probability
+REEMISSION_PROB_option: "wavelength",
+REEMISSION_PROB_value1: [
+    250.0, 400.0, 430.0, 470.0, 900.0
+],
+REEMISSION_PROB_value2: [
+    0.90, 0.90, 0.90, 0.0, 0.0
+],
+
+// Primary spectrum required by GLG4Scint
+SCINTILLATION_option: "dy_dwavelength",
+SCINTILLATION_value1: [
+    250.0, 470.0, 480.0, 520.0,
+    560.0, 570.0, 900.0
+],
+SCINTILLATION_value2: [
+    0.0, 0.0, 0.0, 1.0,
+    0.0, 0.0, 0.0
+],
+
+// Wavelength-shifting emission spectrum
+SCINTILLATION_WLS_option: "dy_dwavelength",
+SCINTILLATION_WLS_value1: [
+    250.0, 470.0, 480.0, 520.0,
+    560.0, 570.0, 900.0
+],
+SCINTILLATION_WLS_value2: [
+    0.0, 0.0, 0.0, 1.0,
+    0.0, 0.0, 0.0
+],
+
+// Decay constants
+SCINTWAVEFORM_value1: [-8.0, -7.0],
+SCINTWAVEFORM_value2: [1.0, 0.0],
+
+REEMITWAVEFORM_value1: [-8.0, -7.0],
+REEMITWAVEFORM_value2: [1.0, 0.0],
+
+PROPERTY_LIST: [
+    "LIGHT_YIELD",
+    "RINDEX",
+    "ABSLENGTH",
+    "REEMISSION_PROB",
+    "SCINTILLATION",
+    "SCINTILLATION_WLS",
+    "SCINTWAVEFORM",
+    "REEMITWAVEFORM",
+],
+}
