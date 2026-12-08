@@ -1,0 +1,60 @@
+/glg4debug/glg4param omit_muon_processes  0.0
+/glg4debug/glg4param omit_hadronic_processes  0.0
+
+
+#set the detector parameters
+/rat/db/set DETECTOR experiment "Workflow"
+/rat/db/set DETECTOR geo_file "Workflow/Workflow_Scattering.geo"
+
+/rat/db/load PHOTON_THINNING.ratdb
+
+#/rat/physics/enableCerenkov 0
+
+/run/initialize
+
+/tracking/storeTrajectory 1
+
+/rat/proc simpledaq
+/rat/proc count
+/rat/procset update 1
+
+
+#add ntuple tracking
+/rat/proc liquidontuple
+/rat/procset file "workflow_scattering.root"
+/rat/procset include_tracking 1
+/rat/procset include_mcparticles 1
+/rat/procset include_pmthits 1
+/rat/procset include_untriggered_events 1
+/rat/procset include_liquidotracking 1
+/rat/procset include_volumes_liquidotrack 1
+/rat/physics/setOpWLS g4
+##### GENERATORS ##################
+
+# 250 nm
+/generator/add combo pbomb:point:poisson
+/generator/pos/set 0.0 0.0 0.0
+/generator/vtx/set 25 250
+/generator/rate/set 1.0
+
+# 466 nm
+/generator/add combo pbomb:point:poisson
+/generator/pos/set 0.0 0.0 0.0
+/generator/vtx/set 25 466
+/generator/rate/set 1.0
+
+# 682 nm
+/generator/add combo pbomb:point:poisson
+/generator/pos/set 0.0 0.0 0.0
+/generator/vtx/set 25 682
+/generator/rate/set 1.0
+
+# 900 nm
+/generator/add combo pbomb:point:poisson
+/generator/pos/set 0.0 0.0 0.0
+/generator/vtx/set 25 900
+/generator/rate/set 1.0
+
+##### RUN #########################
+
+/run/beamOn 80
