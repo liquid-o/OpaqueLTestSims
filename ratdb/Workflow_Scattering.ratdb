@@ -1,0 +1,33 @@
+{
+name: "MATERIAL",
+index: "workflow_scattering",
+run_range: [0, 0],
+
+density: 0.86,
+nelements: 2,
+nmaterials: 0,
+
+elements: ["Carbon", "Hydrogen"],
+elemprop: [0.88, 0.12],
+}
+
+{
+name: "OPTICS",
+index: "workflow_scattering",
+run_range: [0, 0],
+
+// Refractive index
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.50, 1.50],
+
+// Rayleigh scattering length (mm)
+RSLENGTH_option: "wavelength",
+RSLENGTH_value1: [250.0, 466.0, 682.0, 900.0],
+RSLENGTH_value2: [10.0, 20.0, 30.0, 40.0],
+
+PROPERTY_LIST: [
+    "RINDEX",
+    "RSLENGTH",
+],
+}

@@ -1,0 +1,116 @@
+//------------------------------------------------//
+// Clear polystyrene core
+//------------------------------------------------//
+
+{
+name: "MATERIAL",
+index: "workflow_fibre_core_clear",
+run_range: [0, 0],
+
+density: 1.05,
+nelements: 2,
+nmaterials: 0,
+
+elements: ["Carbon", "Hydrogen"],
+elemprop: [0.9226, 0.0774],
+}
+
+{
+name: "OPTICS",
+index: "workflow_fibre_core_clear",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.59, 1.59],
+
+PROPERTY_LIST: ["RINDEX"],
+}
+
+//------------------------------------------------//
+// Inner cladding - PMMA
+//------------------------------------------------//
+
+{
+name: "MATERIAL",
+index: "workflow_fibre_inner",
+run_range: [0, 0],
+
+density: 1.19,
+nelements: 3,
+nmaterials: 0,
+
+elements: ["Hydrogen", "Carbon", "Oxygen"],
+elemprop: [0.080538, 0.599848, 0.319614],
+}
+
+{
+name: "OPTICS",
+index: "workflow_fibre_inner",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.49, 1.49],
+
+PROPERTY_LIST: ["RINDEX"],
+}
+
+//------------------------------------------------//
+// Outer cladding - Fluorinated polyethylene
+//------------------------------------------------//
+
+{
+name: "MATERIAL",
+index: "workflow_fibre_outer",
+run_range: [0, 0],
+
+density: 1.43,
+nelements: 3,
+nmaterials: 0,
+
+elements: ["Hydrogen", "Carbon", "Fluorine"],
+elemprop: [0.08, 0.36, 0.56],
+}
+
+{
+name: "OPTICS",
+index: "workflow_fibre_outer",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.42, 1.42],
+
+PROPERTY_LIST: ["RINDEX"],
+}
+
+//------------------------------------------------//
+// Idealised air
+//------------------------------------------------//
+
+{
+name: "MATERIAL",
+index: "workflow_air",
+run_range: [0, 0],
+
+density: 0.001205,
+state: "gas",
+nelements: 3,
+nmaterials: 0,
+
+elements: ["Nitrogen", "Oxygen", "Argon"],
+elemprop: [0.755, 0.232, 0.013],
+}
+
+{
+name: "OPTICS",
+index: "workflow_air",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.0, 1.0],
+
+PROPERTY_LIST: ["RINDEX"],
+}

@@ -1,0 +1,37 @@
+{
+name: "MATERIAL",
+index: "workflow_opaque",
+run_range: [0, 0],
+
+density: 0.86,
+state: "liquid",
+nelements: 2,
+nmaterials: 0,
+
+elements: ["Carbon", "Hydrogen"],
+elemprop: [0.88, 0.12],
+}
+
+{
+name: "OPTICS",
+index: "workflow_opaque",
+run_range: [0, 0],
+
+RINDEX_option: "wavelength",
+RINDEX_value1: [250.0, 900.0],
+RINDEX_value2: [1.50, 1.50],
+
+RSLENGTH_option: "wavelength",
+RSLENGTH_value1: [250.0, 466.0, 682.0, 900.0],
+RSLENGTH_value2: [2.0, 4.0, 8.0, 16.0],
+
+ABSLENGTH_option: "wavelength",
+ABSLENGTH_value1: [250.0, 466.0, 682.0, 900.0],
+ABSLENGTH_value2: [1000.0, 1000.0, 1000.0, 1.0],
+
+PROPERTY_LIST: [
+    "RINDEX",
+    "RSLENGTH",
+    "ABSLENGTH",
+],
+}
