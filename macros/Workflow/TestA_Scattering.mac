@@ -22,7 +22,7 @@
 #add ntuple tracking
 /rat/proc liquidontuple
 /rat/procset file "workflow_scattering.root"
-/rat/procset include_tracking 1
+/rat/procset include_tracking 0
 /rat/procset include_mcparticles 1
 /rat/procset include_pmthits 1
 /rat/procset include_untriggered_events 1
