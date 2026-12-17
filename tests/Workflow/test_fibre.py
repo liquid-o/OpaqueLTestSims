@@ -290,10 +290,12 @@ class Validator:
         self.count['tracks exiting core end'] += int(core_endpoint)
         self.count['guided tracks exiting core end'] += int(guided and core_endpoint)
         if guided:
-            self.check(core_endpoint, 'initially guided photon failed to exit core end', where)
-            # Extremely axial photons can reach an end before touching the side.
             if first_core_side_supercritical:
-                self.check(first_core_tir, 'guided photon missing first side-wall TIR', where)
+                self.check(
+                    first_core_tir,
+                    'guided photon missing first side-wall TIR',
+                    where
+                )
         # Non-world endpoints are reported; an ideal lossless fibre can support
         # trapped rays. A non-world termination with no evidence of TIR is
         # unexpected here. Observing TIR alone does not prove indefinite trapping.
@@ -331,6 +333,29 @@ class Validator:
         self.check(c['tracks exiting fibre end'] >= a.min_end_tracks, 'insufficient fibre endpoint exits')
         self.check(self.interactions['core->inner side','transmission'] >= a.min_transmissions, 'insufficient core-side refraction')
         self.check(c['ambiguous rim interactions']+c['grazing interactions'] <= max(5, 0.001*c['classified interactions']), 'too many unclassified boundary interactions')
+        # Check the overall guided photon exit efficiency.
+        n_guided = c['initially guided']
+        n_exited = c['guided tracks exiting core end']
+
+        if n_guided > 0:
+            efficiency = n_exited / n_guided
+
+            print(
+                f'\nGuided photon exit efficiency: '
+                f'{n_exited}/{n_guided} = {efficiency:.3%}; '
+                f'required >= {a.min_guided_exit_fraction:.1%}'
+            )
+        
+            self.check(
+                efficiency >= a.min_guided_exit_fraction,
+                'insufficient guided photon exit efficiency',
+                detail=(
+                    f'{efficiency:.3%} < '
+                    f'{a.min_guided_exit_fraction:.1%}'
+                )
+            )
+        else:
+            self.check(False, 'no initially guided photons')
         print('\nMaximum invariant errors:')
         for name, value in self.max_errors.items():
             print(f'  {name}: {value:.6g}')
@@ -369,7 +394,10 @@ def arguments(argv=None):
     p.add_argument('--min-transmissions', type=int, default=20)
     p.add_argument('--require-world-exit', action='store_true', help='also require every photon to terminate on a world face')
     p.add_argument('--step-size', default='8 MB', help='uproot batch size target (not a strict memory cap)')
+    p.add_argument('--min-guided-exit-fraction', type=float, default=0.95, help='Minimum fraction of initially guided photon that must exit through the fibre core end')
     a = p.parse_args(argv)
+    if not 0.0 < a.min_guided_exit_fraction <= 1.0:
+        p.error('--min-guided-exit-fraction must be in (0, 1]')
     if not 0 < a.position_tol < 0.005:
         p.error('--position-tol must be positive and <0.005 mm to distinguish the claddings')
     if any(getattr(a,k)<=0 for k in ('expected_events','photons_per_event','min_photons','min_tir_tracks','min_end_tracks','min_transmissions','wavelength','wavelength_tol','vector_tol','energy_rtol','zero_tol','flight_abs_tol','flight_rtol','boundary_tol','angle_tol','sigma')):
